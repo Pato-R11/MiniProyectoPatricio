@@ -1,4 +1,4 @@
-# 🔐 Mini Proyecto: Higher Order Functions en Criptografía
+# Mini Proyecto: Higher Order Functions en Criptografía
 
 **Curso:** Programación Funcional y Reactiva
 **Lenguaje:** Scala 3 (3.3.4)
@@ -8,27 +8,27 @@ Motor de cifrado escrito con un estilo funcional: la estrategia de cifrado **no 
 
 ---
 
-## 📑 Tabla de contenidos
+## Tabla de contenidos
 
-1. [Objetivos](#-objetivos)
-2. [Estructura del repositorio](#-estructura-del-repositorio)
-3. [Cómo ejecutar](#️-cómo-ejecutar)
-4. [Desarrollo](#-desarrollo)
+1. [Objetivos](#objetivos)
+2. [Estructura del repositorio](#estructura-del-repositorio)
+3. [Cómo ejecutar](#cómo-ejecutar)
+4. [Desarrollo](#desarrollo)
    - [4.1 Tipos y excepciones](#41-tipos-y-excepciones-del-dominio)
    - [4.2 Función de orden superior `procesarMensaje`](#42-función-de-orden-superior-procesarmensaje)
    - [4.3 Estrategia César](#43-estrategia-1-cifrado-césar)
    - [4.4 Estrategia XOR](#44-estrategia-2-cifrado-xor)
-5. [Pruebas y resultados](#-pruebas-y-resultados)
+5. [Pruebas y resultados](#pruebas-y-resultados)
    - [5.1 Ejemplo César "AD"](#51-ejemplo-1-césar-paso-a-paso-ad-k--1)
    - [5.2 Caso César "FUNCIONAL"](#52-caso-césar-funcional-con-k--3)
    - [5.3 Caso XOR "scala"](#53-caso-xor-scala-con-k--5)
    - [5.4 Manejo de errores](#54-manejo-de-errores)
-6. [Preguntas para reflexionar](#-preguntas-para-reflexionar)
-7. [Conclusiones](#-conclusiones)
+6. [Preguntas para reflexionar](#preguntas-para-reflexionar)
+7. [Conclusiones](#conclusiones)
 
 ---
 
-## 🎯 Objetivos
+## Objetivos
 
 - Aplicar funciones de orden superior (*Higher Order Functions*).
 - Usar funciones como parámetros para definir estrategias de cifrado dinámicas.
@@ -37,7 +37,7 @@ Motor de cifrado escrito con un estilo funcional: la estrategia de cifrado **no 
 
 ---
 
-## 📁 Estructura del repositorio
+## Estructura del repositorio
 
 ```
 miniproyectoPatricio/
@@ -55,7 +55,7 @@ miniproyectoPatricio/
 
 ---
 
-## ▶️ Cómo ejecutar
+## Cómo ejecutar
 
 Con **sbt**:
 
@@ -69,11 +69,11 @@ O con **Scala CLI** (sin proyecto sbt):
 scala-cli run src/main/scala/MotorCifrado.scala
 ```
 
-> 💡 En Windows, si los acentos aparecen como `?`, ejecutar antes `chcp 65001` en la consola.
+> En Windows, si los acentos aparecen como `?`, ejecutar antes `chcp 65001` en la consola.
 
 ---
 
-## 🧠 Desarrollo
+## Desarrollo
 
 ### 4.1 Tipos y excepciones del dominio
 
@@ -176,7 +176,7 @@ val lambdaXor: FuncionCifrado = (c, k) => (c ^ k).toChar
 
 ---
 
-## 🧪 Pruebas y resultados
+## Pruebas y resultados
 
 > Todas las salidas mostradas a continuación son la **salida real** de ejecutar el programa (`sbt run`). La salida completa está en [`salida_ejecucion.txt`](salida_ejecucion.txt).
 
@@ -201,7 +201,7 @@ mostrar("procesarMensaje(\"AD\", 1, Cesar.cifrar)", procesarMensaje("AD", 1, Ces
   procesarMensaje("AD", 1, Cesar.cifrar) -> Success("BE")
 ```
 
-<!-- 📸 Captura: reemplazar por la imagen tomada al ejecutar -->
+<!-- Captura: reemplazar por la imagen tomada al ejecutar -->
 ![Ejemplo César AD](capturas/01_ejemplo_cesar.png)
 
 ### 5.2 Caso César: "FUNCIONAL" con k = 3
@@ -246,9 +246,9 @@ println(s"  ¿Se recuperó el original? ${descifradoNeg == Success("FUNCIONAL")}
 | A | 0  | 3  | D |
 | L | 11 | 14 | O |
 
-**Resultado:** `FUNCIONAL` → `IXQFLRQDO` → `FUNCIONAL` ✅
+**Resultado:** `FUNCIONAL` → `IXQFLRQDO` → `FUNCIONAL`
 
-<!-- 📸 Captura -->
+<!-- Captura -->
 ![Caso César FUNCIONAL](capturas/02_caso_cesar.png)
 
 ### 5.3 Caso XOR: "scala" con k = 5
@@ -285,9 +285,9 @@ println(s"  ¿Se recuperó el original? ${descifradoXor == Success("scala")}")
   ¿Se recuperó el original? true
 ```
 
-**Resultado:** `scala` → `vfdid` → `scala` ✅
+**Resultado:** `scala` → `vfdid` → `scala`
 
-<!-- 📸 Captura -->
+<!-- Captura -->
 ![Caso XOR scala](capturas/03_caso_xor.png)
 
 ### 5.4 Manejo de errores
@@ -343,12 +343,12 @@ mostrar("recover sobre \"HOLA!\"", seguro)
 | `"HOLA!"`, `"SCALA3"`, `"ESPAÑA"` | Carácter no soportado por César | `CaracterNoSoportadoException` |
 | `"año€"` | Carácter no ASCII en XOR | `CaracterNoSoportadoException` |
 
-<!-- 📸 Captura -->
+<!-- Captura -->
 ![Manejo de errores](capturas/04_manejo_errores.png)
 
 ---
 
-## 💭 Preguntas para reflexionar
+## Preguntas para reflexionar
 
 ### ¿Por qué el método XOR es su propia función inversa usando el mismo operador `^`, mientras que el César requiere invertir el signo de la clave?
 
@@ -370,7 +370,7 @@ El parámetro `funcion` tiene el tipo `FuncionCifrado = (Char, Int) => Char`. El
 
 ---
 
-## ✅ Conclusiones
+## Conclusiones
 
 - La función de orden superior `procesarMensaje` permite cambiar la estrategia de cifrado **sin modificar el motor**: basta con pasar otra función `(Char, Int) => Char`.
 - `map` aplica la transformación sobre la colección de caracteres de forma inmutable y declarativa.
