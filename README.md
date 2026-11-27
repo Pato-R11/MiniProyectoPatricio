@@ -201,7 +201,6 @@ mostrar("procesarMensaje(\"AD\", 1, Cesar.cifrar)", procesarMensaje("AD", 1, Ces
   procesarMensaje("AD", 1, Cesar.cifrar) -> Success("BE")
 ```
 
-<!-- Captura: reemplazar por la imagen tomada al ejecutar -->
 ![Ejemplo César AD](capturas/01_ejemplo_cesar.png)
 
 ### 5.2 Caso César: "FUNCIONAL" con k = 3
@@ -248,7 +247,6 @@ println(s"  ¿Se recuperó el original? ${descifradoNeg == Success("FUNCIONAL")}
 
 **Resultado:** `FUNCIONAL` → `IXQFLRQDO` → `FUNCIONAL`
 
-<!-- Captura -->
 ![Caso César FUNCIONAL](capturas/02_caso_cesar.png)
 
 ### 5.3 Caso XOR: "scala" con k = 5
@@ -287,7 +285,6 @@ println(s"  ¿Se recuperó el original? ${descifradoXor == Success("scala")}")
 
 **Resultado:** `scala` → `vfdid` → `scala`
 
-<!-- Captura -->
 ![Caso XOR scala](capturas/03_caso_xor.png)
 
 ### 5.4 Manejo de errores
@@ -343,7 +340,6 @@ mostrar("recover sobre \"HOLA!\"", seguro)
 | `"HOLA!"`, `"SCALA3"`, `"ESPAÑA"` | Carácter no soportado por César | `CaracterNoSoportadoException` |
 | `"año€"` | Carácter no ASCII en XOR | `CaracterNoSoportadoException` |
 
-<!-- Captura -->
 ![Manejo de errores](capturas/04_manejo_errores.png)
 
 ---
